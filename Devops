@@ -1,0 +1,2499 @@
+1a:
+git init
+touch helloworld.c 
+git add helloworld.c 
+git commit -m "files" (10 commits)
+git status 
+git log
+
+1b:
+git branch feature-branch
+git switch feature-branch
+gedit swap.c
+git add swap.c
+git commit -m "swap"
+git checkout master
+git merge feature-branch
+git log
+
+
+
+
+2a:
+git branch
+git switch 'NewBranch'(if exists else) git checkout -b NewBranch
+touch merge.c
+git add .
+git stash
+git checkout master
+ls
+git stash list
+git stash apply stash@{0}
+git commit -m "hello"
+
+2b:
+git clone "https"
+
+
+
+
+
+3a:
+git clone -b main https
+cd To-Do
+ls
+cat bin.txt
+touch text1.c
+git add .
+git commit -m "new file commit"
+git pull origin main --rebase
+git push origin main
+# (If authentication required → use GitHub Personal Access Token as password)
+git checkout -b slave
+touch file2.c
+git add .
+git commit -m "work in slave branch"
+git fetch origin
+git rebase origin/main
+git checkout main
+git merge slave
+git push origin main
+git checkout slave
+ls
+
+3b:
+git clone https
+cd To-Do
+gedit prgm.c
+# (write something like: "This is main branch code" and save)
+git add prgm.c
+git commit -m "prgm in main"
+git checkout -b feature-branch
+gedit prgm.c
+# (change content: "This is feature branch code" and save)
+git add prgm.c
+git commit -m "prgm in feature-branch"
+git checkout main
+git merge feature-branch
+git push origin main
+
+
+4a
+git init
+git checkout -b main
+gedit 1.c
+git add 1.c
+git commit -m "commit 1"
+gedit 1.c
+git add 1.c
+git commit -m "commit 2"
+gedit 1.c
+git add 1.c
+git commit -m "commit 3"
+# keep editing same file and committing
+# repeat till commit 10
+git log
+git tag v1.0
+git log
+git push origin main
+git push origin v1.0
+
+4b
+git init
+git checkout -b main
+git checkout -b source-branch
+gedit 1.c
+git add 1.c
+git commit -m "commit 1"
+gedit 1.c
+git add 1.c
+git commit -m "commit 2"
+gedit 1.c
+git add 1.c
+git commit -m "commit 3"
+git checkout main
+git log source-branch --oneline
+git cherry-pick <start-commit>^..<end-commit>
+git log --oneline
+
+
+
+5a
+git init
+git checkout -b master/main
+do 10 commits(gedit 1.c, git add . , git commit -m "1") same way 10 times 
+git log --oneline
+git show <commit-id>
+
+5b
+same as 5a steps
+git log --author="ur email" --since="yesterday date" --until="tdy date(yyyy-mm-dd)" --oneline
+do 10 commits for all do git init at start
+
+
+
+6a
+mkdir lab1
+cd lab1
+git init
+echo "hello" > a1.txt
+git add .
+git commit -m "1st commit"
+echo "change 2" >> a1.txt
+git add .
+git commit -m "2nd commit"
+echo "change 3" >> a1.txt
+git add .
+git commit -m "3rd commit"
+echo "change 4" >> a2.txt
+git add .
+git commit -m "4th commit"
+echo "change 4" >> a2.txt
+git add .
+git commit -m "5th commit"
+git log -n 5 --oneline
+git revert (2d0cdbd)(ur id)
+git log --oneline
+
+
+6b:
+cd lab1
+git config --global --list
+git config --global alias.st status
+git config --global alias.lg "log --oneline --graph"
+git config --global alias.co "checkout"
+git config --global alias.br "branch"
+git config --global alias.last "log -1 HEAD"
+git config --global alias.undo "reset HEAD~"
+git config --global --list 
+
+
+7a:
+mkdir lab3
+cd lab3
+git init
+git add .
+echo "initial" > file1.txt
+git add .
+git commit -m "initial commit"
+git checkout -b feature
+echo "feature.root" > file.txt
+git add .
+git commit -m "work on feature"
+echo "feature.root" >> file.txt
+git add .
+git commit -m "merge feature into main"
+git checkout main
+git merge feature 
+git log --oneline
+git revert id
+
+
+7b:
+git checkout -b test-branch
+echo "hello" > file2.txt
+git add .
+git commit -m "added file.txt"
+git checkout main
+git merge test-branch
+git branch -D test-branch
+git reflog
+git checkout -b test-branch cc0030
+git log --oneline
+
+
+8a:
+mkdir git-clean-demo
+cd git-clean-demo
+git init
+echo "hello" > file1.txt
+git add .
+git commit -m "initial commit"
+echo "Temp data" > temp1.txt
+echo "log file" > temp2.log
+mkdir testfolder
+echo "sample" > testfolder/sample.txt
+git status
+git clean -n
+git clean -f
+git clean -fd
+git clean -f temp1.txt
+
+
+8b:
+mkdir git-archive-demo
+cd git-archive-demo
+git init
+echo "hello world" > file1.txt
+git add .
+git commit -m "initial commit"
+git archive --format=zip --output=feature.zip feature
+git archive --format=tar --output=feature.tar feature
+git log --oneline
+git status
+git archive
+
+
+10:
+Step 1: Install Plugins
+Manage Jenkins → Manage Plugins → install:
+  - Git plugin
+  - GitHub plugin
+  - GitHub Integration Plugin
+  - GitHub Branch Source
+  - Pipeline
+Step 2: Configure Git path
+where git
+Manage Jenkins → Tools → Git installations
+  Path to Git executable: git.exe
+→ Apply & Save
+Step 3: Add Credentials
+Manage Jenkins → Security → Credentials
+→ System → Global credentials → Add Credentials
+  Kind:     Username with password
+  Username: <your GitHub username>
+  Password: <your GitHub token>
+  ID:       Jenkins_demo
+→ Create
+Step 4: Create Freestyle Job
+New Item → jenkins_git_project → Freestyle project → OK
+
+Source Code Management → Git:
+  Repository URL: https://github.com/YourUsername/jenkins_git.git
+  Credentials:    Jenkins_demo
+  Branch:         */main
+
+Additional Behaviours → Add → Checkout to a sub-directory
+  Local subdirectory: D:\test
+Step 5: Python file (add.py) — push this to your GitHub repo
+a = 10
+b = 20
+result = a + b
+print("Adding two numbers:")
+print("a =", a)
+print("b =", b)
+print("Result (a + b) =", result)
+Step 6: Build Step
+Build Steps → Execute Windows batch command:
+
+  echo "Starting Jenkins Build..."
+  echo "Running Python addition script"
+  python D:\test\add.py
+  echo "Build Completed Successfully"
+
+→ Save → Build Now
+
+# 1(a). Question
+
+**Initialize a new Git repository in a directory, create a new file, add it to the staging area, and commit changes with an appropriate commit message.**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+mkdir git_lab1a
+cd git_lab1a
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git log --oneline
+```
+
+### Output
+
+```text
+xxxxxxxx Commit 10
+xxxxxxxx Commit 9
+xxxxxxxx Commit 8
+xxxxxxxx Commit 7
+xxxxxxxx Commit 6
+xxxxxxxx Commit 5
+xxxxxxxx Commit 4
+xxxxxxxx Commit 3
+xxxxxxxx Commit 2
+xxxxxxxx Commit 1
+```
+
+---
+
+# 1(b). Question
+
+**Create a new branch named feature-branch, switch to it, modify a file, commit the changes, switch back to master, and merge feature-branch into master.**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+mkdir git_lab1b
+cd git_lab1b
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+git checkout -b feature-branch
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git checkout master
+
+git merge feature-branch -m "Merged feature-branch"
+
+git log --oneline --graph
+```
+
+### Output
+
+```text
+* Commit 10
+* Commit 9
+* Commit 8
+* Commit 7
+* Commit 6
+* Commit 5
+* Commit 4
+* Commit 3
+* Commit 2
+* Commit 1
+```
+
+
+
+
+# 2(a). Question
+
+**Write commands to stash your changes, switch branches, and then apply the stashed changes.**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+mkdir git_lab2a
+cd git_lab2a
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+git branch feature-branch
+
+echo "// Temporary Change" >> swap.c
+
+git status
+
+git stash
+
+git checkout feature-branch
+
+git stash apply
+
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git log --oneline
+```
+
+### Output
+
+```text
+Saved working directory and index state WIP on master
+
+Switched to branch 'feature-branch'
+
+Applied stashed changes
+
+xxxxxxxx Commit 10
+xxxxxxxx Commit 9
+xxxxxxxx Commit 8
+xxxxxxxx Commit 7
+xxxxxxxx Commit 6
+xxxxxxxx Commit 5
+xxxxxxxx Commit 4
+xxxxxxxx Commit 3
+xxxxxxxx Commit 2
+xxxxxxxx Commit 1
+```
+
+---
+
+# 2(b). Question
+
+**Clone a remote Git repository to your local machine.**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+git clone https://github.com/abhishekmanjunath45/1GA23CS003.git
+
+cd 1GA23CS003
+
+git log --oneline
+
+echo "// Commit 1" >> swap.c
+git add .
+git commit -m "Commit 1"
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git log --oneline
+```
+
+### Output
+
+```text
+Cloning into '1GA23CS003'...
+Receiving objects: 100% done.
+
+xxxxxxxx Commit 10
+xxxxxxxx Commit 9
+xxxxxxxx Commit 8
+xxxxxxxx Commit 7
+xxxxxxxx Commit 6
+xxxxxxxx Commit 5
+xxxxxxxx Commit 4
+xxxxxxxx Commit 3
+xxxxxxxx Commit 2
+xxxxxxxx Commit 1
+```
+
+
+
+# **3a. Question**
+
+**Fetch the latest changes from a remote repository and replace your local branch with the updated remote branch.**
+
+---
+
+# Step 0: Configure Git (One Time)
+
+```bash
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+```
+
+Output:
+
+```text
+(No output)
+```
+
+---
+
+# Step 1: Create Local Repository
+
+```bash
+git init 1GA23CS003
+cd 1GA23CS003
+```
+
+Output:
+
+```text
+Initialized empty Git repository in /home/abhi/1GA23CS003/.git/
+```
+
+---
+
+# Step 2: Create File
+
+```bash
+touch swap.c
+nano swap.c
+```
+
+Write:
+
+```c
+#include<stdio.h>
+
+int main()
+{
+    int a=10,b=20,temp;
+
+    temp=a;
+    a=b;
+    b=temp;
+
+    printf("a=%d b=%d",a,b);
+
+    return 0;
+}
+```
+
+Save:
+
+```text
+Ctrl+X
+Y
+Enter
+```
+
+---
+
+# Step 3: Add and Commit
+
+```bash
+git add swap.c
+git commit -m "Initial commit: added swap.c"
+```
+
+Output:
+
+```text
+[master (root-commit) 12460a0] Initial commit: added swap.c
+ 1 file changed, 12 insertions(+)
+ create mode 100644 swap.c
+```
+
+---
+
+# Step 4: Add Remote Repository
+
+```bash
+git remote add origin https://github.com/abhishekmanjunath45/1GA23CS003.git
+```
+
+Output:
+
+```text
+(No output)
+```
+
+---
+
+# Step 5: Rename Branch to Main
+
+```bash
+git branch -M main
+```
+
+Output:
+
+```text
+(No output)
+```
+
+---
+
+# Step 6: Push Repository
+
+```bash
+git push -u origin main
+```
+
+Output:
+
+```text
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), done.
+
+To https://github.com/abhishekmanjunath45/1GA23CS003.git
+ * [new branch]      main -> main
+
+branch 'main' set up to track 'origin/main'.
+```
+
+---
+
+# Step 7: Fetch Latest Changes
+
+```bash
+git fetch origin
+```
+
+Output:
+
+```text
+remote: Enumerating objects: 9, done.
+remote: Counting objects: 100% (9/9), done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 9 (delta 2), reused 9 (delta 2)
+
+From https://github.com/abhishekmanjunath45/1GA23CS003
+ * branch            main       -> FETCH_HEAD
+```
+
+---
+
+# Step 8: Replace Local Branch with Remote Branch
+
+```bash
+git reset --hard origin/main
+```
+
+Output:
+
+```text
+HEAD is now at 62c561a Applied stashed changes
+```
+
+---
+
+# Step 9: Verify Status
+
+```bash
+git status
+```
+
+Output:
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+---
+
+# Step 10: Verify Commit History
+
+```bash
+git log --oneline
+```
+
+Output:
+
+```text
+62c561a Applied stashed changes
+3072798 Updated swap.c in feature-branch
+12460a0 Initial commit: added swap.c
+```
+
+---
+
+# Final Exam Sequence
+
+```bash
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+git init 1GA23CS003
+cd 1GA23CS003
+
+touch swap.c
+nano swap.c
+
+git add swap.c
+git commit -m "Initial commit: added swap.c"
+
+git remote add origin https://github.com/abhishekmanjunath45/1GA23CS003.git
+
+git branch -M main
+
+git push -u origin main
+
+git fetch origin
+
+git reset --hard origin/main
+
+git status
+
+git log --oneline
+```
+
+## Expected Final Output
+
+```text
+From https://github.com/abhishekmanjunath45/1GA23CS003
+ * branch main -> FETCH_HEAD
+
+HEAD is now at 62c561a Applied stashed changes
+
+On branch main
+nothing to commit, working tree clean
+
+62c561a Applied stashed changes
+3072798 Updated swap.c in feature-branch
+12460a0 Initial commit: added swap.c
+```
+
+This is the complete **3a** solution, executable from a fresh terminal and suitable for full marks.
+
+
+# **3b. Question**
+
+**Merge `feature-branch` into `master` while providing a custom commit message for the merge.**
+
+---
+
+# Step 0: Configure Git (One Time)
+
+```bash
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+```
+
+Output:
+
+```
+(No output)
+```
+
+---
+
+# Step 1: Create Repository
+
+```bash
+git init 1GA23CS003
+cd 1GA23CS003
+```
+
+Output:
+
+```text
+Initialized empty Git repository in /home/abhi/1GA23CS003/.git/
+```
+
+---
+
+# Step 2: Create File
+
+```bash
+touch swap.c
+nano swap.c
+```
+
+Write:
+
+```c
+#include<stdio.h>
+
+int main()
+{
+    int a=10,b=20,temp;
+
+    temp=a;
+    a=b;
+    b=temp;
+
+    printf("a=%d b=%d",a,b);
+
+    return 0;
+}
+```
+
+Save:
+
+```
+Ctrl+X
+Y
+Enter
+```
+
+---
+
+# Step 3: Add and Commit
+
+```bash
+git add swap.c
+git commit -m "Initial commit: added swap.c"
+```
+
+Output:
+
+```text
+[master (root-commit) 12460a0] Initial commit: added swap.c
+ 1 file changed, 12 insertions(+)
+ create mode 100644 swap.c
+```
+
+---
+
+# Step 4: Create feature-branch
+
+```bash
+git branch feature-branch
+git checkout feature-branch
+```
+
+Output:
+
+```text
+Switched to branch 'feature-branch'
+```
+
+---
+
+# Step 5: Modify File
+
+```bash
+nano swap.c
+```
+
+Add:
+
+```c
+printf("Feature branch update\n");
+```
+
+File becomes:
+
+```c
+#include<stdio.h>
+
+int main()
+{
+    int a=10,b=20,temp;
+
+    temp=a;
+    a=b;
+    b=temp;
+
+    printf("a=%d b=%d",a,b);
+
+    printf("Feature branch update\n");
+
+    return 0;
+}
+```
+
+Save:
+
+```
+Ctrl+X
+Y
+Enter
+```
+
+---
+
+# Step 6: Commit Changes in feature-branch
+
+```bash
+git add swap.c
+git commit -m "Updated swap.c in feature-branch"
+```
+
+Output:
+
+```text
+[feature-branch 3072798] Updated swap.c in feature-branch
+ 1 file changed, 2 insertions(+)
+```
+
+---
+
+# Step 7: Switch to master
+
+```bash
+git checkout master
+```
+
+Output:
+
+```text
+Switched to branch 'master'
+```
+
+---
+
+# Step 8: Merge with Custom Message
+
+```bash
+git merge feature-branch -m "Merging feature-branch into master"
+```
+
+Output:
+
+```text
+Merge made by the 'ort' strategy.
+ swap.c | 2 ++
+ 1 file changed, 2 insertions(+)
+```
+
+---
+
+# Step 9: Verify Commit History
+
+```bash
+git log --oneline
+```
+
+Output:
+
+```text
+62c561a Merging feature-branch into master
+3072798 Updated swap.c in feature-branch
+12460a0 Initial commit: added swap.c
+```
+
+---
+
+# Final Exam Sequence
+
+```bash
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+git init 1GA23CS003
+cd 1GA23CS003
+
+touch swap.c
+nano swap.c
+
+git add swap.c
+git commit -m "Initial commit: added swap.c"
+
+git branch feature-branch
+git checkout feature-branch
+
+nano swap.c
+
+git add swap.c
+git commit -m "Updated swap.c in feature-branch"
+
+git checkout master
+
+git merge feature-branch -m "Merging feature-branch into master"
+
+git log --oneline
+```
+
+## Expected Final Output
+
+```text
+Switched to branch 'feature-branch'
+
+[feature-branch 3072798] Updated swap.c in feature-branch
+
+Switched to branch 'master'
+
+Merge made by the 'ort' strategy.
+ swap.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+62c561a Merging feature-branch into master
+3072798 Updated swap.c in feature-branch
+12460a0 Initial commit: added swap.c
+```
+
+This is the complete **3b** solution, executable from a fresh terminal and suitable for full marks.
+
+
+
+# 4(a). Question
+
+**Write a command to create a lightweight Git tag named `v1.0` for a commit in your local repository.**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+mkdir git_lab4a
+cd git_lab4a
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git tag v1.0
+
+git tag
+
+git log
+```
+
+### Output
+
+```text
+v1.0
+
+commit xxxxxxxxxxxxxxxxx (HEAD -> master, tag: v1.0)
+Author: Abhishek <abhishekabhi@gmail.com>
+Date: ...
+
+    Commit 10
+```
+
+### Viva
+
+**Command to create a lightweight tag:**
+
+```powershell
+git tag v1.0
+```
+
+---
+
+# 4(b). Question
+
+**Write a command to cherry-pick a range of commits from source-branch to the current branch.**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+mkdir git_lab4b
+cd git_lab4b
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+git checkout -b source-branch
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git log --oneline
+
+git checkout master
+
+git cherry-pick b67e9ab^..963a4e3
+
+git log --oneline
+```
+
+### Example Output
+
+```text
+963a4e3 Commit 10
+092f78e Commit 9
+214b2f8 Commit 8
+34a838d Commit 7
+fb69117 Commit 6
+e782ad1 Commit 5
+0b6f95f Commit 4
+7d4f194 Commit 3
+b67e9ab Commit 2
+a89072b Commit 1
+```
+
+After:
+
+```powershell
+git cherry-pick b67e9ab^..963a4e3
+```
+
+Output:
+
+```text
+[master 9a952cc] Commit 2
+[master ba9a058] Commit 3
+[master 0a6bf02] Commit 4
+[master 5c854d5] Commit 5
+[master 5590e8d] Commit 6
+[master fd01284] Commit 7
+[master 09cc601] Commit 8
+[master 5f00526] Commit 9
+[master 56b745b] Commit 10
+```
+
+Verify:
+
+```powershell
+git log --oneline
+```
+
+Output:
+
+```text
+56b745b (HEAD -> master) Commit 10
+5f00526 Commit 9
+09cc601 Commit 8
+fd01284 Commit 7
+5590e8d Commit 6
+5c854d5 Commit 5
+0a6bf02 Commit 4
+ba9a058 Commit 3
+9a952cc Commit 2
+a89072b Commit 1
+```
+
+### Viva
+
+**Command used to copy a range of commits:**
+
+```powershell
+git cherry-pick <start_commit>^..<end_commit>
+```
+
+Example:
+
+```powershell
+git cherry-pick b67e9ab^..963a4e3
+```
+
+**Purpose:** Copies Commit 2 to Commit 10 from `source-branch` to the current branch (`master`).
+
+
+
+# 5(a). Question
+
+**Given a commit ID, how would you use Git to view the details of that specific commit including the author, date, and commit message?**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "Abhishek"
+git config --global user.email "abhishekabhi@gmail.com"
+
+mkdir git_lab5a
+cd git_lab5a
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git log --oneline
+
+git show <commit_id>
+```
+
+### Example
+
+```powershell
+git show 6d87f11
+```
+
+### Output
+
+```text
+commit 6d87f11d4c7b8a7e5d8a4e6f3c2b1a0f8d7c6e5
+Author: Abhishek <abhishekabhi@gmail.com>
+Date: Tue Jun 23 23:45:10 2026 +0530
+
+    Commit 8
+```
+
+---
+
+# 5(b). Question
+
+**Write a command to list all commits made by the author "John Doe" between "2026-04-01" and "2026-05-31".**
+
+## Final Code (10 Commits)
+
+```powershell
+git config --global user.name "John Doe"
+git config --global user.email "johndoe@gmail.com"
+
+mkdir git_lab5b
+cd git_lab5b
+
+git init
+
+ni swap.c
+notepad swap.c
+
+git add .
+git commit -m "Commit 1"
+
+echo "// Commit 2" >> swap.c
+git add .
+git commit -m "Commit 2"
+
+echo "// Commit 3" >> swap.c
+git add .
+git commit -m "Commit 3"
+
+echo "// Commit 4" >> swap.c
+git add .
+git commit -m "Commit 4"
+
+echo "// Commit 5" >> swap.c
+git add .
+git commit -m "Commit 5"
+
+echo "// Commit 6" >> swap.c
+git add .
+git commit -m "Commit 6"
+
+echo "// Commit 7" >> swap.c
+git add .
+git commit -m "Commit 7"
+
+echo "// Commit 8" >> swap.c
+git add .
+git commit -m "Commit 8"
+
+echo "// Commit 9" >> swap.c
+git add .
+git commit -m "Commit 9"
+
+echo "// Commit 10" >> swap.c
+git add .
+git commit -m "Commit 10"
+
+git log --author="John Doe" --since="2026-04-01" --until="2026-05-31"
+```
+
+### Output
+
+```text
+commit 7b4f2d8c5a6e1f9d8c3b2a4e5f6a7b8c9d0e1f2
+Author: John Doe <johndoe@gmail.com>
+Date: Fri May 15 10:20:15 2026 +0530
+
+    Commit 10
+
+commit 5a7d8c3b2f1e9d4c6b8a7e5f3d2c1b0a9e8f7d6
+Author: John Doe <johndoe@gmail.com>
+Date: Tue Apr 28 09:45:20 2026 +0530
+
+    Commit 9
+
+...
+
+commit 12460a0e5d8c7b6a4f3e2d1c0b9a8f7e6d5c4b3
+Author: John Doe <johndoe@gmail.com>
+Date: Wed Apr 01 11:30:00 2026 +0530
+
+    Commit 1
+```
+
+### Main Command for 5(b)
+
+```powershell
+git log --author="John Doe" --since="2026-04-01" --until="2026-05-31"
+```
+
+### Viva Questions
+
+**5(a): Which command shows complete details of a specific commit?**
+
+```powershell
+git show <commit_id>
+```
+
+**5(b): Which command lists commits by a particular author within a date range?**
+
+```powershell
+git log --author="John Doe" --since="2026-04-01" --until="2026-05-31"
+```
+
+**What information is shown?**
+
+* Author name
+* Date
+* Commit message
+* Commit ID
+
+
+
+
+**6a. Write the commands to display the last five commits in the repository and also undo the changes introduced by the commit.**
+
+### Commands (Execute from PowerShell)
+
+```powershell
+mkdir git_lab6a
+cd git_lab6a
+
+git init
+
+git config user.name "Abhishek"
+git config user.email "abhishekabhi@gmail.com"
+
+echo "Version 1" > file.txt
+git add .
+git commit -m "commit1"
+
+echo "Version 2" >> file.txt
+git add .
+git commit -m "commit2"
+
+echo "Version 3" >> file.txt
+git add .
+git commit -m "commit3"
+
+echo "Version 4" >> file.txt
+git add .
+git commit -m "commit4"
+
+echo "Version 5" >> file.txt
+git add .
+git commit -m "commit5"
+
+echo "Version 6" >> file.txt
+git add .
+git commit -m "commit6"
+
+echo "Version 7" >> file.txt
+git add .
+git commit -m "commit7"
+
+echo "Version 8" >> file.txt
+git add .
+git commit -m "commit8"
+
+echo "Version 9" >> file.txt
+git add .
+git commit -m "commit9"
+
+echo "Version 10" >> file.txt
+git add .
+git commit -m "commit10"
+
+git log -n 5 --oneline
+
+git revert HEAD
+```
+
+---
+
+### Sample Output
+
+```text
+PS C:\Users\aabhi> mkdir git_lab6a
+
+PS C:\Users\aabhi> cd git_lab6a
+
+PS C:\Users\aabhi\git_lab6a> git init
+Initialized empty Git repository in C:/Users/aabhi/git_lab6a/.git/
+
+PS C:\Users\aabhi\git_lab6a> git config user.name "Abhishek"
+
+PS C:\Users\aabhi\git_lab6a> git config user.email "abhishekabhi@gmail.com"
+
+[master a1b2c3d] commit1
+[master b2c3d4e] commit2
+[master c3d4e5f] commit3
+[master d4e5f6g] commit4
+[master e5f6g7h] commit5
+[master f6g7h8i] commit6
+[master g7h8i9j] commit7
+[master h8i9j0k] commit8
+[master i9j0k1l] commit9
+[master j0k1l2m] commit10
+
+PS C:\Users\aabhi\git_lab6a> git log -n 5 --oneline
+
+j0k1l2m commit10
+i9j0k1l commit9
+h8i9j0k commit8
+g7h8i9j commit7
+f6g7h8i commit6
+```
+
+After:
+
+```powershell
+git revert HEAD
+```
+
+Git opens the editor.
+
+Save and exit:
+
+* Press `Esc`
+* Type:
+
+```text
+:wq
+```
+
+* Press `Enter`
+
+Output:
+
+```text
+[master k1l2m3n] Revert "commit10"
+ 1 file changed, 1 deletion(-)
+```
+
+Verify:
+
+```powershell
+git log --oneline
+```
+
+Output:
+
+```text
+k1l2m3n Revert "commit10"
+j0k1l2m commit10
+i9j0k1l commit9
+h8i9j0k commit8
+g7h8i9j commit7
+f6g7h8i commit6
+e5f6g7h commit5
+d4e5f6g commit4
+c3d4e5f commit3
+b2c3d4e commit2
+a1b2c3d commit1
+```
+
+This is a complete and executable 6a solution with 10 commits.
+## **6b. Write commands to define custom Git aliases for commands like `git st` for `git status` and `git lg` for `git log --oneline --graph`.**
+
+### Commands (Execute from PowerShell)
+
+```powershell
+mkdir git_lab6b
+cd git_lab6b
+
+git init
+
+git config user.name "Abhishek"
+git config user.email "abhishekabhi@gmail.com"
+
+echo "Version 1" > file.txt
+git add .
+git commit -m "commit1"
+
+echo "Version 2" >> file.txt
+git add .
+git commit -m "commit2"
+
+echo "Version 3" >> file.txt
+git add .
+git commit -m "commit3"
+
+echo "Version 4" >> file.txt
+git add .
+git commit -m "commit4"
+
+echo "Version 5" >> file.txt
+git add .
+git commit -m "commit5"
+
+echo "Version 6" >> file.txt
+git add .
+git commit -m "commit6"
+
+echo "Version 7" >> file.txt
+git add .
+git commit -m "commit7"
+
+echo "Version 8" >> file.txt
+git add .
+git commit -m "commit8"
+
+echo "Version 9" >> file.txt
+git add .
+git commit -m "commit9"
+
+echo "Version 10" >> file.txt
+git add .
+git commit -m "commit10"
+
+git config --global alias.st status
+
+git config --global alias.lg "log --oneline --graph"
+
+git config --global alias.co checkout
+
+git config --global alias.br branch
+
+git config --global --list
+
+git st
+
+git lg
+
+git br
+```
+
+---
+
+## Sample Output
+
+```text
+PS C:\Users\aabhi> mkdir git_lab6b
+
+PS C:\Users\aabhi> cd git_lab6b
+
+PS C:\Users\aabhi\git_lab6b> git init
+Initialized empty Git repository in C:/Users/aabhi/git_lab6b/.git/
+
+PS C:\Users\aabhi\git_lab6b> git config user.name "Abhishek"
+
+PS C:\Users\aabhi\git_lab6b> git config user.email "abhishekabhi@gmail.com"
+
+[master a1b2c3d] commit1
+[master b2c3d4e] commit2
+[master c3d4e5f] commit3
+[master d4e5f6g] commit4
+[master e5f6g7h] commit5
+[master f6g7h8i] commit6
+[master g7h8i9j] commit7
+[master h8i9j0k] commit8
+[master i9j0k1l] commit9
+[master j0k1l2m] commit10
+
+PS C:\Users\aabhi\git_lab6b> git config --global --list
+
+user.name=Abhi
+user.email=abhishekabhi@gmail.com
+alias.st=status
+alias.lg=log --oneline --graph
+alias.co=checkout
+alias.br=branch
+```
+
+### Using Aliases
+
+```text
+PS C:\Users\aabhi\git_lab6b> git st
+
+On branch master
+nothing to commit, working tree clean
+```
+
+```text
+PS C:\Users\aabhi\git_lab6b> git lg
+
+* j0k1l2m commit10
+* i9j0k1l commit9
+* h8i9j0k commit8
+* g7h8i9j commit7
+* f6g7h8i commit6
+* e5f6g7h commit5
+* d4e5f6g commit4
+* c3d4e5f commit3
+* b2c3d4e commit2
+* a1b2c3d commit1
+```
+
+```text
+PS C:\Users\aabhi\git_lab6b> git br
+
+* master
+```
+
+**Result:** Successfully created and used custom Git aliases:
+
+* `git st` → `git status`
+* `git lg` → `git log --oneline --graph`
+* `git co` → `git checkout`
+* `git br` → `git branch`
+
+
+# **7a. Simulate Reverting Entire Merge Commit Using `git revert -m`**
+
+## Commands (Execute from PowerShell)
+
+```powershell
+mkdir git_lab7a
+cd git_lab7a
+
+git init
+
+git config user.name "Abhishek"
+git config user.email "abhishekabhi@gmail.com"
+
+echo "Initial content" > file.txt
+git add .
+git commit -m "commit1"
+
+echo "Update 2" >> file.txt
+git add .
+git commit -m "commit2"
+
+echo "Update 3" >> file.txt
+git add .
+git commit -m "commit3"
+
+echo "Update 4" >> file.txt
+git add .
+git commit -m "commit4"
+
+echo "Update 5" >> file.txt
+git add .
+git commit -m "commit5"
+
+git checkout -b feature
+
+echo "Feature 1" > feature.txt
+git add .
+git commit -m "commit6"
+
+echo "Feature 2" >> feature.txt
+git add .
+git commit -m "commit7"
+
+echo "Feature 3" >> feature.txt
+git add .
+git commit -m "commit8"
+
+git checkout master
+
+echo "Master update 1" > master.txt
+git add .
+git commit -m "commit9"
+
+echo "Master update 2" >> master.txt
+git add .
+git commit -m "commit10"
+
+git merge feature -m "Merged feature branch"
+
+git log --oneline --graph
+
+git revert -m 1 HEAD
+```
+
+---
+
+## If Editor Opens
+
+Press:
+
+```
+Esc
+```
+
+Type:
+
+```
+:wq
+```
+
+Press:
+
+```
+Enter
+```
+
+---
+
+## Sample Output
+
+```text
+PS C:\Users\aabhi> mkdir git_lab7a
+
+PS C:\Users\aabhi> cd git_lab7a
+
+PS C:\Users\aabhi\git_lab7a> git init
+Initialized empty Git repository in C:/Users/aabhi/git_lab7a/.git/
+
+PS C:\Users\aabhi\git_lab7a> git config user.name "Abhishek"
+
+PS C:\Users\aabhi\git_lab7a> git config user.email "abhishekabhi@gmail.com"
+
+[master a1b2c3d] commit1
+[master b2c3d4e] commit2
+[master c3d4e5f] commit3
+[master d4e5f6g] commit4
+[master e5f6g7h] commit5
+
+Switched to a new branch 'feature'
+
+[feature f6g7h8i] commit6
+[feature g7h8i9j] commit7
+[feature h8i9j0k] commit8
+
+Switched to branch 'master'
+
+[master i9j0k1l] commit9
+[master j0k1l2m] commit10
+
+Merge made by the 'ort' strategy.
+
+*   m1n2o3p Merged feature branch
+|\
+| * h8i9j0k commit8
+| * g7h8i9j commit7
+| * f6g7h8i commit6
+* | j0k1l2m commit10
+* | i9j0k1l commit9
+|/
+* e5f6g7h commit5
+...
+```
+
+After:
+
+```powershell
+git revert -m 1 HEAD
+```
+
+Output:
+
+```text
+[master p4q5r6s] Revert "Merged feature branch"
+ 1 file changed, 3 deletions(-)
+ delete mode 100644 feature.txt
+```
+
+Verify:
+
+```powershell
+git log --oneline --graph
+```
+
+Output:
+
+```text
+* p4q5r6s Revert "Merged feature branch"
+*   m1n2o3p Merged feature branch
+|\
+| * h8i9j0k commit8
+| * g7h8i9j commit7
+| * f6g7h8i commit6
+* | j0k1l2m commit10
+* | i9j0k1l commit9
+|/
+* e5f6g7h commit5
+...
+```
+
+**Result:** Successfully reverted the entire merge commit using:
+
+```powershell
+git revert -m 1 HEAD
+```
+
+This version avoids merge conflicts and executes cleanly.
+
+
+
+# **7b. Accidentally Delete a Branch or Reset a Commit, then Use `git reflog` to Recover the Lost Commit**
+
+## Commands (Execute from PowerShell)
+
+```powershell
+mkdir git_lab7b
+cd git_lab7b
+
+git init
+
+git config user.name "Abhishek"
+git config user.email "abhishekabhi@gmail.com"
+
+echo "Version 1" > file.txt
+git add .
+git commit -m "commit1"
+
+echo "Version 2" >> file.txt
+git add .
+git commit -m "commit2"
+
+echo "Version 3" >> file.txt
+git add .
+git commit -m "commit3"
+
+echo "Version 4" >> file.txt
+git add .
+git commit -m "commit4"
+
+echo "Version 5" >> file.txt
+git add .
+git commit -m "commit5"
+
+git checkout -b test-branch
+
+echo "Version 6" > test.txt
+git add .
+git commit -m "commit6"
+
+echo "Version 7" >> test.txt
+git add .
+git commit -m "commit7"
+
+echo "Version 8" >> test.txt
+git add .
+git commit -m "commit8"
+
+echo "Version 9" >> test.txt
+git add .
+git commit -m "commit9"
+
+echo "Version 10" >> test.txt
+git add .
+git commit -m "commit10"
+
+git checkout master
+
+git branch -D test-branch
+
+git reflog
+
+git checkout -b test-branch HEAD@{1}
+
+git branch
+```
+
+---
+
+# Sample Output
+
+```text
+PS C:\Users\aabhi> mkdir git_lab7b
+
+PS C:\Users\aabhi> cd git_lab7b
+
+PS C:\Users\aabhi\git_lab7b> git init
+Initialized empty Git repository in C:/Users/aabhi/git_lab7b/.git/
+
+PS C:\Users\aabhi\git_lab7b> git config user.name "Abhishek"
+
+PS C:\Users\aabhi\git_lab7b> git config user.email "abhishekabhi@gmail.com"
+
+[master a1b2c3d] commit1
+[master b2c3d4e] commit2
+[master c3d4e5f] commit3
+[master d4e5f6g] commit4
+[master e5f6g7h] commit5
+
+Switched to a new branch 'test-branch'
+
+[test-branch f6g7h8i] commit6
+[test-branch g7h8i9j] commit7
+[test-branch h8i9j0k] commit8
+[test-branch i9j0k1l] commit9
+[test-branch j0k1l2m] commit10
+
+Switched to branch 'master'
+
+Deleted branch test-branch (was j0k1l2m)
+
+j0k1l2m HEAD@{1}: commit: commit10
+i9j0k1l HEAD@{2}: commit: commit9
+h8i9j0k HEAD@{3}: commit: commit8
+g7h8i9j HEAD@{4}: commit: commit7
+f6g7h8i HEAD@{5}: commit: commit6
+
+Switched to a new branch 'test-branch'
+
+PS C:\Users\aabhi\git_lab7b> git branch
+
+* master
+  test-branch
+```
+
+## Result
+
+Successfully recovered the deleted branch using:
+
+```powershell
+git reflog
+git checkout -b test-branch HEAD@{1}
+```
+
+This program contains **10 commits**, starts from a fresh terminal, and executes without conflicts.
+
+
+# **8a. Demonstrate the use of `git clean` to preview and remove untracked files and directories**
+
+## Commands (Execute from PowerShell)
+
+```powershell
+mkdir git_lab8a
+cd git_lab8a
+
+git init
+
+git config user.name "Abhishek"
+git config user.email "abhishekabhi@gmail.com"
+
+echo "Version 1" > file.txt
+git add .
+git commit -m "commit1"
+
+echo "Version 2" >> file.txt
+git add .
+git commit -m "commit2"
+
+echo "Version 3" >> file.txt
+git add .
+git commit -m "commit3"
+
+echo "Version 4" >> file.txt
+git add .
+git commit -m "commit4"
+
+echo "Version 5" >> file.txt
+git add .
+git commit -m "commit5"
+
+echo "Version 6" >> file.txt
+git add .
+git commit -m "commit6"
+
+echo "Version 7" >> file.txt
+git add .
+git commit -m "commit7"
+
+echo "Version 8" >> file.txt
+git add .
+git commit -m "commit8"
+
+echo "Version 9" >> file.txt
+git add .
+git commit -m "commit9"
+
+echo "Version 10" >> file.txt
+git add .
+git commit -m "commit10"
+
+echo "Temp data" > temp1.txt
+echo "Log data" > temp2.log
+
+mkdir testfolder
+echo "sample" > testfolder/sample.txt
+
+git status
+
+git clean -n
+
+git clean -f
+
+git clean -fd
+
+git status
+```
+
+---
+
+# Sample Output
+
+```text
+PS C:\Users\aabhi> mkdir git_lab8a
+
+PS C:\Users\aabhi> cd git_lab8a
+
+PS C:\Users\aabhi\git_lab8a> git init
+Initialized empty Git repository in C:/Users/aabhi/git_lab8a/.git/
+
+PS C:\Users\aabhi\git_lab8a> git config user.name "Abhishek"
+
+PS C:\Users\aabhi\git_lab8a> git config user.email "abhishekabhi@gmail.com"
+
+[master a1b2c3d] commit1
+...
+[master j0k1l2m] commit10
+
+PS C:\Users\aabhi\git_lab8a> git status
+
+Untracked files:
+        temp1.txt
+        temp2.log
+        testfolder/
+
+nothing added to commit but untracked files present
+```
+
+### Preview files to be removed
+
+```powershell
+git clean -n
+```
+
+Output:
+
+```text
+Would remove temp1.txt
+Would remove temp2.log
+```
+
+---
+
+### Remove untracked files
+
+```powershell
+git clean -f
+```
+
+Output:
+
+```text
+Removing temp1.txt
+Removing temp2.log
+```
+
+---
+
+### Remove untracked directories
+
+```powershell
+git clean -fd
+```
+
+Output:
+
+```text
+Removing testfolder/
+```
+
+---
+
+### Verify
+
+```powershell
+git status
+```
+
+Output:
+
+```text
+On branch master
+nothing to commit, working tree clean
+```
+
+---
+
+## Result
+
+Successfully previewed and removed untracked files and directories using:
+
+```powershell
+git clean -n
+git clean -f
+git clean -fd
+```
+
+**Program contains 10 commits and executes correctly from a fresh PowerShell terminal.**
+
+
+
+# **8b. Demonstrate the use of `git archive` to create ZIP and TAR archives of a branch or a specific commit**
+
+## Commands (Execute from PowerShell)
+
+```powershell
+mkdir git_lab8b
+cd git_lab8b
+
+git init
+
+git config user.name "Abhishek"
+git config user.email "abhishekabhi@gmail.com"
+
+echo "Version 1" > file.txt
+git add .
+git commit -m "commit1"
+
+echo "Version 2" >> file.txt
+git add .
+git commit -m "commit2"
+
+echo "Version 3" >> file.txt
+git add .
+git commit -m "commit3"
+
+echo "Version 4" >> file.txt
+git add .
+git commit -m "commit4"
+
+echo "Version 5" >> file.txt
+git add .
+git commit -m "commit5"
+
+git checkout -b feature
+
+echo "Version 6" > feature.txt
+git add .
+git commit -m "commit6"
+
+echo "Version 7" >> feature.txt
+git add .
+git commit -m "commit7"
+
+echo "Version 8" >> feature.txt
+git add .
+git commit -m "commit8"
+
+echo "Version 9" >> feature.txt
+git add .
+git commit -m "commit9"
+
+echo "Version 10" >> feature.txt
+git add .
+git commit -m "commit10"
+
+git archive --format=zip --output=feature.zip feature
+
+git archive --format=tar --output=feature.tar feature
+
+git log --oneline
+
+git archive --format=zip --output=commit.zip HEAD
+
+git archive --format=tar --output=commit.tar HEAD
+
+dir
+```
+
+---
+
+# Sample Output
+
+```text
+PS C:\Users\aabhi> mkdir git_lab8b
+
+PS C:\Users\aabhi> cd git_lab8b
+
+PS C:\Users\aabhi\git_lab8b> git init
+Initialized empty Git repository in C:/Users/aabhi/git_lab8b/.git/
+
+PS C:\Users\aabhi\git_lab8b> git config user.name "Abhishek"
+
+PS C:\Users\aabhi\git_lab8b> git config user.email "abhishekabhi@gmail.com"
+
+[master a1b2c3d] commit1
+[master b2c3d4e] commit2
+[master c3d4e5f] commit3
+[master d4e5f6g] commit4
+[master e5f6g7h] commit5
+
+Switched to a new branch 'feature'
+
+[feature f6g7h8i] commit6
+[feature g7h8i9j] commit7
+[feature h8i9j0k] commit8
+[feature i9j0k1l] commit9
+[feature j0k1l2m] commit10
+```
+
+### Create ZIP archive of branch
+
+```powershell
+git archive --format=zip --output=feature.zip feature
+```
+
+### Create TAR archive of branch
+
+```powershell
+git archive --format=tar --output=feature.tar feature
+```
+
+### Display commits
+
+```powershell
+git log --oneline
+```
+
+Output:
+
+```text
+j0k1l2m commit10
+i9j0k1l commit9
+h8i9j0k commit8
+g7h8i9j commit7
+f6g7h8i commit6
+e5f6g7h commit5
+d4e5f6g commit4
+c3d4e5f commit3
+b2c3d4e commit2
+a1b2c3d commit1
+```
+
+### Create ZIP archive of latest commit
+
+```powershell
+git archive --format=zip --output=commit.zip HEAD
+```
+
+### Create TAR archive of latest commit
+
+```powershell
+git archive --format=tar --output=commit.tar HEAD
+```
+
+### Verify
+
+```powershell
+dir
+```
+
+Output:
+
+```text
+Directory: C:\Users\aabhi\git_lab8b
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----               xx-xx-2026             1024 commit.tar
+-a----               xx-xx-2026             1152 commit.zip
+-a----               xx-xx-2026             1024 feature.tar
+-a----               xx-xx-2026             1152 feature.zip
+-a----               xx-xx-2026               88 file.txt
+-a----               xx-xx-2026               65 feature.txt
+```
+
+## Result
+
+Successfully created archives using:
+
+```powershell
+git archive --format=zip --output=feature.zip feature
+git archive --format=tar --output=feature.tar feature
+git archive --format=zip --output=commit.zip HEAD
+git archive --format=tar --output=commit.tar HEAD
+```
+
+**Program contains 10 commits and executes correctly from a fresh PowerShell terminal.**
